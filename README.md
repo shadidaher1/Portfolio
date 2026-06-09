@@ -35,6 +35,17 @@ npm run dev
 The same code builds with the **native** compiler with no workaround on Windows, on other Linux
 hosts, and on Vercel — so production deploys are unaffected.
 
+## 3D background (`3d-motion` branch)
+
+This branch adds a WebGL "Live System" backdrop (React Three Fiber): an amber node-graph with a
+scroll-driven camera, pointer parallax, and a power-on reveal. It's a **progressive enhancement** —
+the canvas is lazy-loaded and code-split, renders on-demand (`frameloop="demand"`), and falls back to
+the plain 2D Console when WebGL is unavailable, on `prefers-reduced-motion`, or on mobile. Toggle it
+from the status bar ("3d") or the `⌘K` palette ("Toggle 3D background"); the choice persists.
+
+> Under the WSL WASM-SWC fallback the **first** dev compile is slow (~20s, ~1400 modules) because
+> three.js is large; it's instant after that, and native/Vercel builds compile it normally.
+
 ## Editing content
 
 All copy is typed data — edit these, the layout follows:

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { sections } from "@/lib/nav";
 import { scrollToId } from "@/lib/scroll";
 import { toggleTheme } from "@/lib/theme";
+import { toggleFx } from "@/lib/fx";
 import { profile } from "@/content/profile";
 import { featured } from "@/content/projects";
 
@@ -88,6 +89,13 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         group: "Settings",
         keywords: "dark light mode",
         run: () => `theme → ${toggleTheme()}`,
+      },
+      {
+        id: "toggle-3d",
+        label: "Toggle 3D background",
+        group: "Settings",
+        keywords: "three webgl fx scene motion",
+        run: () => `3d → ${toggleFx()}`,
       },
       {
         id: "whoami",

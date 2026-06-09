@@ -1,4 +1,5 @@
 import { Chrome } from "@/components/Chrome";
+import { Backdrop } from "@/components/three/Backdrop";
 import { GutterRail } from "@/components/GutterRail";
 import { Hero } from "@/components/sections/Hero";
 import { Work } from "@/components/sections/Work";
@@ -18,8 +19,9 @@ export default function Page() {
       </a>
 
       <Chrome />
+      <Backdrop />
 
-      <main className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+      <main className="relative z-10 mx-auto max-w-content px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[11rem_1fr] lg:gap-16">
           <GutterRail />
           <div className="min-w-0">

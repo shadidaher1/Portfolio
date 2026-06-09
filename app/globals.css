@@ -39,10 +39,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Base colour lives on <html> so the fixed 3D canvas (behind <body>) shows through. */
+  background: rgb(var(--bg));
 }
 
 body {
-  background: rgb(var(--bg));
+  background: transparent;
   color: rgb(var(--fg));
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   -webkit-font-smoothing: antialiased;

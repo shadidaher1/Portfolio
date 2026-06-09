@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getTheme, toggleTheme, type Theme } from "@/lib/theme";
+import { getFx, toggleFx, type Fx } from "@/lib/fx";
 
 function Clock() {
   const [time, setTime] = useState<string>("--:--");
@@ -48,6 +49,34 @@ function ThemeToggle() {
   );
 }
 
+function FxToggle() {
+  const [fx, setFxState] = useState<Fx>("on");
+  useEffect(() => {
+    setFxState(getFx());
+    const onChange = (e: Event) => setFxState((e as CustomEvent<Fx>).detail);
+    window.addEventListener("fx3dchange", onChange);
+    return () => window.removeEventListener("fx3dchange", onChange);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      onClick={() => toggleFx()}
+      aria-label={`Turn 3D background ${fx === "on" ? "off" : "on"}`}
+      aria-pressed={fx === "on"}
+      className={`flex items-center gap-1.5 transition-colors hover:text-fg ${
+        fx === "on" ? "text-accent" : "text-muted"
+      }`}
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+      <span className="hidden sm:inline">3d</span>
+    </button>
+  );
+}
+
 export function StatusBar({ onOpenPalette }: { onOpenPalette: () => void }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-8 border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
@@ -67,6 +96,7 @@ export function StatusBar({ onOpenPalette }: { onOpenPalette: () => void }) {
             <span>command</span>
             <span className="kbd">⌘K</span>
           </button>
+          <FxToggle />
           <ThemeToggle />
           <Clock />
         </div>

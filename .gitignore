@@ -24,3 +24,7 @@ yarn-error.log*
 
 # claude / local tooling (machine-specific)
 .claude/
+
+# scratch helpers
+_*.sh
+_*.txt
